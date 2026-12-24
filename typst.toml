@@ -1,0 +1,8 @@
+[package]
+name = "phoenix-letter"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["V <https://github.com/v-avuso>"]
+license = "PolyForm-Noncommercial-1.0.0"
+description = "German business letters (DIN 5008, form B) from plain text"
+compiler = "0.14.0"
