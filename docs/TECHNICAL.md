@@ -35,7 +35,8 @@ plain lines before Typst makes a list of them. Doing it later leaves broken list
 python3 tests/run.py [path/to/omd-to-typst/main.js]
 ```
 
-Needs Typst, Liberation Sans and Poppler. With the path of the installed plugin the tests also export a real Markdown letter and
+Needs Git, Typst, Liberation Sans and Poppler. The tests use the package as others download it, so without what
+`.gitattributes` leaves out. With the path of the installed plugin the tests also export a real Markdown letter and
 check positions, tags and hidden fields of the PDF. That part needs Node, pypdf and veraPDF. Everything runs in temporary
 folders. `tests/omd2typst.cjs` edits its copy of the adapter on purpose, so never give it a real vault.
 

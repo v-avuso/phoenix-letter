@@ -1,12 +1,12 @@
 """Run all letter checks on this folder. With the path of Omd2Typst's main.js also the Markdown export.
 
-Needs Typst, Liberation Sans and Poppler; the export also Node, pypdf and veraPDF. Uses only temporary vaults.
+Needs Git, Typst, Liberation Sans and Poppler; the export also Node, pypdf and veraPDF. Uses only temporary vaults.
 """
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 
 tests = Path(__file__).resolve().parent
@@ -18,13 +18,32 @@ def run(*command):
     subprocess.run([str(part) for part in command], check=True)
 
 
+def download(folder, scratch):
+    """What a download of the project holds: committed or not, but without what .gitattributes leaves out."""
+    def git(*command):
+        return subprocess.run(['git', '-C', str(tests.parent), *command], check=True, stdout=subprocess.PIPE, env={
+            **os.environ, 'GIT_INDEX_FILE': str(scratch/'index'), 'GIT_OBJECT_DIRECTORY': str(scratch/'objects'),
+            'GIT_ALTERNATE_OBJECT_DIRECTORIES': objects}).stdout
+
+    # Everything goes to an index and objects of its own: the repository stays as it is.
+    objects = subprocess.check_output(['git', '-C', str(tests.parent), 'rev-parse', '--path-format=absolute',
+                                       '--git-path', 'objects'], text=True).strip()
+    (scratch/'objects').mkdir(parents=True)
+    git('add', '--all')
+    archive = scratch/'package.tar'
+    archive.write_bytes(git('archive', git('write-tree').decode().strip()))
+    with tarfile.open(archive) as files:
+        files.extractall(folder, filter='data')
+    assert not (folder/'tests').exists(), '.gitattributes no longer leaves out the tests'
+
+
 with tempfile.TemporaryDirectory(prefix='phoenix-letter-checks-') as directory:
     root = Path(directory)
-    # The package under test is this folder and nothing else: an installed copy, or a package that
-    # Typst would have to download, must not help it to pass.
+    # The package under test is what others get and nothing else: neither a file that stays out of it, nor an
+    # installed copy or a package that Typst would have to download, may help it to pass.
     package = root/'packages/local/phoenix-letter/0.1.0'
-    package.parent.mkdir(parents=True)
-    shutil.copytree(tests.parent, package, symlinks=True)
+    package.mkdir(parents=True)
+    download(package, root/'scratch')
     os.environ.update(TYPST_PACKAGE_PATH=str(root/'packages'), TYPST_PACKAGE_CACHE_PATH=str(root/'cache'))
 
     for fixture in ('standalone', 'dates'):

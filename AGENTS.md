@@ -15,11 +15,42 @@
   copy from it.
 - Better no letter than a wrong one: missing or too long data stops with a message in German that names the field.
 - Measure distances between baselines. The boxes that Poppler reports differ with the size of the text.
-- Test with [tests/run.py](tests/run.py), and with the installed Omd2Typst plugin after changes to the adapter or to anything a
-  screen reader reads.
+- **The main checkout may be in daily use:** where the owner's computer reads the template from it, each saved edit shows in the
+  next letter. So work in a worktree in `.claude/worktrees/`, and merge into `main` once the tests pass.
+- **What others get** is the folder without everything that [.gitattributes](.gitattributes) marks with `export-ignore`: tests,
+  documents, rules for agents. The template never needs one of those, and a new file of that kind gets a line there.
+
+## Tests
+
+`nix shell nixpkgs#{typst,python3,poppler-utils} -c python3 tests/run.py`, with Liberation Sans installed. It tests the package as
+others get it, uncommitted work included.
+
+After a change to the adapter or to anything a screen reader reads, also with the real converter. MAIN is the `main.js` of an
+installed Omd2Typst, which is only read:
+
+```sh
+nix shell --impure --expr 'with import <nixpkgs> { }; [ typst poppler-utils nodejs verapdf (python3.withPackages (p: [ p.pypdf ])) ]' \
+  -c python3 tests/run.py MAIN
+```
+
+- Compile what the converter really makes, not only a Typst file of your own. That it compiles as PDF/UA doesn't prove a good reading
+  order: veraPDF's report and the text of the PDF belong to it.
+- Omd2Typst 0.9.0 flattens nested YAML and reads values of several lines as Typst. Keep the list of fields in the
+  adapter explicit: a note can hold private ones.
+- The plugin's inline frontmatter is a template for new notes, no default at export. Check the installed plugin before you change
+  a key.
+- Not shown by any test: whether Obsidian lists the template. Only a click there does.
+
+## The rest
+
+- `phoenix.nix` is all that knows about Phoenix OS. A new file or folder needs no change there.
 - `LICENSE.md` is the official text of PolyForm Noncommercial 1.0.0. Never edit it.
 - Examples are friendly and invented, here and in commit messages. No real letters,
   addresses or legal cases.
 - After a visible change, render the README picture again:
   `nix shell nixpkgs#mupdf-headless nixpkgs#python3 -c python3 docs/render-example.py`. Pictures stay
-  text (SVG): the deployment of Phoenix refuses binary files.
+  text (SVG), so that a diff shows what changed. Phoenix OS refuses other files, unless `.gitattributes` leaves them out.
+- **Commits:** `type(scope): summary`, one purpose each. The body says why: `Problem:`, `Intent:`, `Approach:` with what was
+  rejected, `Sources:`. A small change needs one line. Move files in a commit of their own.
+- The history begins on 24 December 2026, when the template was written anew. Never bring in anything older.
+- Push, release or publish only when the owner asks for it.

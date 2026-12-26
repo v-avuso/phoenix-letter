@@ -87,7 +87,4 @@ Something looks wrong? Bug reports are very welcome,
 - [How it is built and tested](docs/TECHNICAL.md), and [why it looks the way it does](docs/DESIGN.md)
 - [Ideas for later](VISION.md)
 
-Developed inside [Phoenix](https://github.com/v-avuso/phoenix-os-config).
-Its own repository is a copy that follows every change.
-
 Required Notice: Copyright 2026 V (https://github.com/v-avuso)
