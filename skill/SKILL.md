@@ -12,10 +12,12 @@ rebuild address, date or page numbers in the text.
 
 1. **Get the facts.** Recipient with full address, reference of the other side (Aktenzeichen, Kundennummer), what the letter
    should achieve, deadlines. Read them from the letter that is being answered, if there is one. Ask once for all that is missing.
-   Never invent a fact, an address, a reference or a paragraph of a law.
+   Never invent a fact, an address, a reference or a paragraph of a law. Nobody there to answer? Word it so that it stays true without the missing
+   fact, make the PDF anyway, and name the gap first in your report.
 2. **Choose the folder.** Where the user keeps such documents, or asks for it. Letters are private: never into a Git
    repository, and none of their content into a commit, a memory or the web.
-3. **Write `NAME.md`.** `phoenix-letter --example` prints one to start from. The name becomes the name of the PDF.
+3. **Write `NAME.md`.** `phoenix-letter --example` prints one to start from. The name becomes the name of the PDF, so choose one that
+   says who and what, such as `2026-10-19 Stadtverwaltung Hochbeet.md`, unless the folder has its own way.
 4. **Look at the draft:** `phoenix-letter --preview NAME.md` prints the paths of pictures, one for each page. Open each one and check it
    against the list below. Correct the Markdown and repeat.
 5. **Show the user the text** and name what they have to check: facts, tone, deadlines. For a legal effect, such as an objection, say what
@@ -31,7 +33,7 @@ Flat keys, exactly these names. Others are ignored without a word, so check in t
 
 | Field | |
 | --- | --- |
-| `recipient` | Required. After a `\|`, one address line per line, at most six, without a blank line. |
+| `recipient` | Required. After a `\|`, one address line per line, at most six, without a blank line. Street and town come last, a floor or room above them. |
 | `subject` | Required. What it is about, without the word "Betreff" and without a full stop. |
 | `date` | Today, such as `19.10.2026`. Never added by itself. |
 | `reference` | The other side's file or customer number, shown as "Aktenzeichen". In quotation marks. |
@@ -48,9 +50,11 @@ for all letters, then create that file with the same three fields. Never take th
 ## The text
 
 - Greeting and closing are normal paragraphs: "Sehr geehrte Damen und Herren," and, in a paragraph of its own at the end, "Mit
-  freundlichen Grüßen". After the greeting it goes on with a small letter. **No name below:** it comes by itself, with room to sign.
+  freundlichen Grüßen". After the greeting it goes on with a small letter, except for nouns and "Sie". **No name below:** it comes by itself, with room to sign.
 - Short beats long, one page if possible. What you want stands in the first paragraph, reasons after it, what should happen until when at the end.
 - Headings (`##`) only in a letter of several pages. Bold only for what must not be missed, such as a deadline.
+- You answer a letter? Its date belongs into the first sentence, such as "auf Ihr Schreiben vom 05.10.2026".
+- Copies of proofs, not the originals: say so in `enclosures`, such as "Rechnung (Kopie)", if the user agrees.
 - Lists, tables, links and pictures (in the folder of the letter, with a description) work. Printed links show no address, so write
   an important one out.
 - Quotation marks typed as `"` become the German ones.
@@ -59,6 +63,7 @@ for all letters, then create that file with the same three fields. Never take th
 
 - Recipient, date, reference, subject and all enclosures are there, spelled as in the source.
 - The name stands exactly once below the closing.
+- The sender on top is right for this letter, also when it came from the saved file.
 - No placeholder is left, such as `[...]`, and no sign of Markdown.
 - The last page holds more than the closing. Otherwise shorten the text.
 
