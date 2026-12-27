@@ -7,39 +7,50 @@ help() {
 Usage: phoenix-letter LETTER.md             makes LETTER.pdf beside it, or LETTER-2.pdf if that exists already
        phoenix-letter --preview LETTER.md   only pictures of the pages, in a temporary folder, to look at a draft
        phoenix-letter --example             prints a letter to start from
+       phoenix-letter --settings            prints where your settings lie, and makes the file if there is none
 
 LETTER.md is Markdown with the fields of the letter on top. Greeting and closing belong to the text, the name below
 the closing comes by itself. Prints the paths of the files it made.
 
-Who writes most letters? Put sender_name, sender_address and sender_extra into
-  ~/.config/phoenix-letter/sender.yaml
-and leave them out of the letters. A letter that names another sender keeps it.
+Who writes most letters? That stands once in the settings, a small file to fill in. A letter that names another sender
+keeps that one.
 TEXT
 }
 fail() { echo "phoenix-letter: $*" >&2; exit 1; }
 
 here=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd -P)
-preview=
+preview="" settings=""
 case ${1:-} in
   -h | --help) help; exit ;;
+  --settings) settings=1 ;;
   --example) exec cat "$here/cli/example.md" ;;
   --preview) preview=1; shift ;;
   -*) help >&2; fail "unknown option $1" ;;
 esac
+file=${PHOENIX_LETTER_FOLDER:-${XDG_CONFIG_HOME:-$HOME/.config}/phoenix-letter}/settings.toml
+prepare() { # Never touches a file that is there.
+  [[ ! -e $file ]] || return 0
+  mkdir -p "$(dirname "$file")" || fail "can't create $file"
+  (umask 077 && set -o noclobber && cat "$here/cli/settings.toml" >"$file") || fail "can't create $file"
+}
+if [[ $settings ]]; then prepare; printf '%s\n' "$file"; exit; fi
+
 (($# == 1)) || { help >&2; fail "exactly one letter is needed"; }
 [[ -f $1 && -r $1 ]] || fail "can't read $1"
 command -v typst >/dev/null || fail "Typst is missing: https://github.com/typst/typst#installation"
 
 letter=$(readlink -f "$1") folder=$(cd "$(dirname "$1")" && pwd -P)
 name=$(basename "$1") name=${name%.md}
-inputs=(--root / --input "letter=$letter" --input "folder=$(dirname "$letter")")
-sender=${XDG_CONFIG_HOME:-$HOME/.config}/phoenix-letter/sender.yaml
-[[ ! -e $sender ]] || inputs+=(--input "sender=$(readlink -f "$sender")")
+inputs=(--root / --input "letter=$letter")
+[[ ! -e $file ]] || inputs+=(--input "settings=$(readlink -f "$file")")
 
 compile() { # <output> [<option>...]
   local output=$1 said; shift
   if said=$(typst compile "${inputs[@]}" "$@" "$here/cli/letter.typ" "$output" 2>&1); then
     [[ -z $said ]] || printf '%s\n' "$said" >&2
+  elif [[ $said =~ 'Phoenix letter: settings '([^$'\n']*) ]]; then
+    prepare
+    fail "the sender is missing: ${BASH_REMATCH[1]}. Please fill it in once, here: $file"
   # A message of the template names the field. All else is Typst's own.
   elif [[ $said =~ 'Phoenix letter: '([^$'\n']*) ]]; then
     fail "${BASH_REMATCH[1]}"

@@ -63,8 +63,8 @@ bin/phoenix-letter --example > letter.md   # a letter to start from
 bin/phoenix-letter letter.md               # makes letter.pdf
 ```
 
-It never replaces a file: a second PDF is called `letter-2.pdf`. The first time, Typst downloads one small
-[package](THIRD-PARTY.md) that reads Markdown. [All about the command](docs/COMMAND.md), also how agents learn it.
+It never replaces a file: a second PDF is called `letter-2.pdf`. Nothing is downloaded.
+[All about the command](docs/COMMAND.md), also how agents learn it.
 
 You write in Obsidian? [Letters from Obsidian](docs/OBSIDIAN.md) shows how. The same file works in both.
 

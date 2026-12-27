@@ -31,8 +31,20 @@
   (fields: letter-fields(yaml(bytes(found.captures.first()))), text: source.slice(found.end))
 }
 
-/// The usual sender, for letters that name none.
-#let sender-fields(source) = letter-fields(
-  yaml(bytes(source)),
-  allowed: ("sender_name", "sender_address", "sender_extra"),
-)
+/// The usual sender from the settings, for a letter that names none. A letter by somebody else never gets a part of it.
+#let with-sender(fields, settings) = {
+  if "sender_name" in fields { return fields }
+  let usual = settings.at("sender", default: (:))
+  let value(key) = {
+    let value = usual.at(key, default: "")
+    demand(type(value) == str, key + " in den Einstellungen gehört in Anführungszeichen.")
+    value.trim()
+  }
+  let address = (value("street"), value("town")).filter(line => line != "").join(", ")
+  let filled = letter-fields((sender_name: value("name"), sender_address: address, sender_extra: value("contact")))
+  let missing = ("name", "street", "town").filter(key => value(key) == "")
+  if "sender_address" in fields { missing = missing.filter(key => key == "name") }
+  // The command knows where the settings lie, so it makes a sentence of this.
+  demand(missing.len() == 0, "settings " + missing.join(", "))
+  filled + fields
+}

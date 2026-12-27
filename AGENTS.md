@@ -4,8 +4,8 @@
   `phoenix-letter` stable: letters and vaults use them.
 - Read [the design](docs/DESIGN.md) before you change how a letter looks, and update its reasons. How it is built:
   [TECHNICAL.md](docs/TECHNICAL.md).
-- **Own work only:** the template imports no package and copies nothing. Only the command imports one, cmarker,
-  which reads Markdown. Don't look things up in other letter templates and then write them here; take measures from the standard and behaviour from Typst's documentation.
+- **Own work only:** the template imports no package and copies nothing.
+  Don't look things up in other letter templates and then write them here; take measures from the standard and behaviour from Typst's documentation.
 - **No outside code:** never take over a pull request, commit or patch from others, not even
   a good fix. Commercial licences are planned, so every line must be V's own. Use the
   description and write the fix yourself. Only code in a report whose
@@ -20,7 +20,7 @@
 - **The skill** in `skill/` and the command are installed together with Phoenix OS, so an edit of either shows after the next
   installation. The template that Obsidian reads is live. Changed skill or command? Let a fresh agent write a made-up letter
   with nothing but the skill.
-- A new version of cmarker: change it in `cli/letter.typ` and `phoenix.nix` together.
+- `src/markdown.typ` reads what a letter needs and refuses the rest. A sign more: a test first, and the refusal stays for all others.
 - **What others get** is the folder without everything that [.gitattributes](.gitattributes) marks with `export-ignore`: tests,
   documents, rules for agents. The template never needs one of those, and a new file of that kind gets a line there.
 

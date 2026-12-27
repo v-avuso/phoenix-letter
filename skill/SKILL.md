@@ -38,14 +38,14 @@ Flat keys, exactly these names. Others are ignored without a word, so check in t
 | `date` | Today, such as `19.10.2026`. Never added by itself. |
 | `reference` | The other side's file or customer number, shown as "Aktenzeichen". In quotation marks. |
 | `enclosures` | What comes with the letter, after a `\|` one per line. Shown below the name as "Anlage" or "Anlagen". |
-| `sender_name`, `sender_address`, `sender_extra` | Leave them out: the usual sender comes from `~/.config/phoenix-letter/sender.yaml`. Write them only for a letter by somebody else. A comma and a space in the address begin a new line; `sender_extra` is for phone or e-mail. |
+| `sender_name`, `sender_address`, `sender_extra` | Leave them out: the usual sender comes from the settings. Write them only, then all of them, for a letter by somebody else. A comma and a space in the address begin a new line; `sender_extra` is for phone or e-mail. |
 | `signature` | Only if another name than the sender's belongs below the closing. `" "` leaves it out. |
 | `language` | `de`, or `en` for an English text. The fixed words stay German. |
 
 A value with `: ` or ` #` in it, or one that is a number with a point, needs quotation marks.
 
-**The command says `sender_name fehlt`?** The usual sender isn't saved yet. Ask the user for name and address and whether to save them
-for all letters, then create that file with the same three fields. Never take them from somewhere else in silence.
+**The command says that the sender is missing?** It has prepared a small file and names its path. Tell the user what is missing and where the
+file lies, and open it for them if you can. Personal details don't have to pass through the chat. Until then you can still show the text.
 
 ## The text
 
@@ -55,8 +55,7 @@ for all letters, then create that file with the same three fields. Never take th
 - Headings (`##`) only in a letter of several pages. Bold only for what must not be missed, such as a deadline.
 - You answer a letter? Its date belongs into the first sentence, such as "auf Ihr Schreiben vom 05.10.2026".
 - Copies of proofs, not the originals: say so in `enclosures`, such as "Rechnung (Kopie)", if the user agrees.
-- Lists, tables, links and pictures (in the folder of the letter, with a description) work. Printed links show no address, so write
-  an important one out.
+- Paragraphs, lists, bold, italics, headings and links work, all else is refused. Printed links show no address, so write an important one out.
 - Quotation marks typed as `"` become the German ones.
 
 ## Check in the picture

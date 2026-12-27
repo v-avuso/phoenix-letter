@@ -6,6 +6,7 @@ Turns a Markdown file with a few fields on top into a letter. `phoenix-letter --
 phoenix-letter letter.md             # letter.pdf beside it, or letter-2.pdf if that exists already
 phoenix-letter --preview letter.md   # only pictures of the pages, in a temporary folder
 phoenix-letter --example             # a letter to start from
+phoenix-letter --settings            # where your settings lie
 ```
 
 It is a Bash script for Linux and needs Typst and Liberation Sans. To call it from everywhere, link it into a folder of your `PATH`:
@@ -16,23 +17,32 @@ It is a Bash script for Linux and needs Typst and Liberation Sans. To call it fr
 The same as [in Obsidian](OBSIDIAN.md#fields-of-a-note), so one file works in both. `subject` is required here, because it is the
 title that screen readers announce. Other fields are ignored.
 
-**The usual sender** can stand once in `~/.config/phoenix-letter/sender.yaml`. Letters then leave it out, and one that names
-another sender keeps that one:
+**The usual sender** stands once in `settings.toml`. `phoenix-letter --settings` makes this file with empty fields and says where it
+lies, and so does the first letter that needs it:
 
-```yaml
-sender_name: Erika Beispiel
-sender_address: Musterstraße 12, 12345 Musterstadt
-sender_extra: erika@example.org
+```toml
+[sender]
+name    = "Erika Beispiel"
+street  = "Musterstraße 12"
+town    = "12345 Musterstadt"
+contact = "erika@example.org"
 ```
 
-Obsidian doesn't read this file.
+- A letter with a `sender_name` of its own takes nothing from there.
+- It lies in `~/.config/phoenix-letter/`, or in the folder that the variable `PHOENIX_LETTER_FOLDER` names.
+- Obsidian doesn't read it.
+
+## The text
+
+Paragraphs, headings (`##`), lists, `**bold**`, `*italics*` and `[links](https://example.org)`. Two spaces or a backslash at the end of a
+line begin a new line, and a backslash before a sign keeps it as it is. Tables, pictures, code, quotes, footnotes and HTML stop with a
+message instead of standing in the letter half-read. Obsidian can do some of them.
 
 ## What it does with your files
 
 - It only reads the letter and never replaces a file. A PDF that you have signed keeps its name.
 - Something is missing or doesn't fit? One line says what, and no PDF is made.
-- Pictures have to lie in the folder of the letter or below.
-- The PDF passes the PDF/UA-1 checks of Typst, or there is none. So a picture needs a description: `![Garden](garden.png)`.
+- The PDF passes the PDF/UA-1 checks of Typst, or there is none.
 
 ## For AI agents
 

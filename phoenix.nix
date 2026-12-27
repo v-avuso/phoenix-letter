@@ -4,16 +4,13 @@ let
   inherit (lib.importTOML ./typst.toml) package;
   live = "${user.repoDirectory}/external-modules/${package.name}";
 
-  # Installed as a whole, unlike the template that Obsidian reads: a half-finished edit never reaches a letter of
-  # the command. Exactly the version that cli/letter.typ names, so that nothing is downloaded.
-  markdown = pkgs.linkFarm "phoenix-letter-packages" {
-    "preview/cmarker" = "${pkgs.typstPackages.cmarker_0_1_10}/lib/typst-packages/cmarker";
-  };
+  # Installed as a whole, unlike the template that Obsidian reads: a half-finished edit never reaches a letter of the command.
   command = pkgs.writeShellApplication {
     name = "phoenix-letter";
     runtimeInputs = [ pkgs.coreutils pkgs.typst ];
     text = ''
-      export TYPST_PACKAGE_PATH=${markdown} TYPST_FONT_PATHS=${pkgs.liberation_ttf}/share/fonts
+      # A capsule: one folder for all that belongs to an app of the user's.
+      export PHOENIX_LETTER_FOLDER=${user.homeDirectory}/capsules/${package.name} TYPST_FONT_PATHS=${pkgs.liberation_ttf}/share/fonts
       exec ${pkgs.bash}/bin/bash ${./.}/bin/phoenix-letter "$@"
     '';
   };

@@ -1,7 +1,7 @@
 # How Phoenix Letter is built
 
 A Typst package without dependencies. It knows nothing about Obsidian, which has an adapter of its own, nor about the
-command, which brings the only package in use: one that reads Markdown.
+command.
 
 `lib.typ` reads like a table of contents. The files in `src/` each have one job:
 
@@ -15,6 +15,7 @@ command, which brings the only package in use: one that reads Markdown.
 | `input.typ` | What a letter needs, and what doesn't fit |
 | `content.typ`, `date.typ` | Reading text, address lines and dates |
 | `note.typ` | Takes a Markdown file apart: fields and text |
+| `markdown.typ` | The Markdown of the command |
 
 Every line is a box as high as its step, whatever the size of its font. So all distances are plain differences between baselines,
 and no size needs a correction of its own.
@@ -24,9 +25,9 @@ and no size needs a correction of its own.
 Two ways lead to `letter-from-note` in `lib.typ`, so they can't drift apart:
 
 - **Obsidian:** the plugin Omd2Typst turns a note into Typst and calls `template(fm, doc)` of the adapter.
-- **The command:** `bin/phoenix-letter` starts Typst with `cli/letter.typ`, which reads the file with Typst's own YAML and the
-  package [cmarker](https://typst.app/universe/package/cmarker). It won over pandoc, which reads as much but is 300 MB large
-  instead of 0.1. Its quotation marks are English only, so Typst sets them.
+- **The command:** `bin/phoenix-letter` starts Typst with `cli/letter.typ`, which reads the file with Typst's own YAML and TOML
+  and a small reader of our own. The package cmarker did the same with 0.1 MB of code by others, for signs that no letter needs.
+  Unlike in CommonMark, a star inside a word is just a star: "Nachbar*innen und Kolleg*innen".
 
 `letter-from-note`
 

@@ -1,0 +1,10 @@
+# Phoenix Letter: who usually writes the letters.
+#
+# Write between the quotation marks and save, that's all. It stays on this computer.
+# A letter that names another sender doesn't use this.
+
+[sender]
+name    = ""   # for example: Erika Beispiel
+street  = ""   # for example: Musterstraße 12
+town    = ""   # for example: 12345 Musterstadt
+contact = ""   # phone or e-mail, may stay empty

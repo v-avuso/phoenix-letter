@@ -12,6 +12,9 @@ HEAD = {
     'recipient': '|\n  Stadtverwaltung Musterstadt\n  29. Abteilung\n  Rathausstraße 1\n  12345 Musterstadt',
     'subject': 'Danke für den Park',
 }
+# Signs that the reader doesn't know. Half-read they would stand in the letter.
+REFUSED = ['| a | b |', 'a | b\n---|---', '```\ncode\n```', '`code`', '> Zitat', '![Haus](haus.png)', '![[haus.png]]', '[[Notiz]]',
+           'Satz.[^1]', 'eins<br>zwei', '<!-- geheim -->', '%% geheim %%', 'Text\n\n---\n\nText', '***']
 BODY = 'Sehr geehrte Damen und Herren,\n\nvielen Dank.\n\nMit freundlichen Grüßen\n'
 
 
@@ -48,9 +51,6 @@ with tempfile.TemporaryDirectory(prefix='phoenix-cli-') as directory:
         assert not result.returncode and not result.stderr, result.stderr
         return text(pdf)
 
-    # Typst reports the download of its package the first time.
-    make(letter())
-
     # The example that everybody starts from.
     example = run('--example').stdout
     page = made(example)
@@ -58,10 +58,10 @@ with tempfile.TemporaryDirectory(prefix='phoenix-cli-') as directory:
         assert expected in page, expected
     assert page.rindex('Erika Beispiel') < page.index('Anlagen'), 'Enclosures belong below the name'
 
-    # Signs that mean something to Typst stay what they are, and Typst in a comment is no part of the letter.
-    page = made(letter('Hallo,\n\nerika@example.org zahlt 5 $ und #1 an "Otto" und „Anna“, wie geht\'s -- nach § 3 _nicht_ *mehr*. <!--raw-typst GEHEIM -->\n\nViele Grüße\n'))
+    # Signs that mean something to Typst stay what they are.
+    page = made(letter('Hallo,\n\nerika@example.org zahlt 5 $ und #1 an "Otto" und „Anna“, wie geht\'s -- nach § 3 _nicht_ *mehr*.\n\nViele Grüße\n'))
     assert 'erika@example.org zahlt 5 $ und #1 an „Otto“ und „Anna“, wie geht’s – nach § 3 nicht mehr.' in ' '.join(page.split()), page
-    assert 'GEHEIM' not in page and '29. Abteilung' in page and 'Anlage' not in page
+    assert '29. Abteilung' in page and 'Anlage' not in page
 
     # Dates and numbers without quotes, one enclosure, a private field.
     page = made(letter(date='2026-10-19', reference='4711', enclosures='Skizze', chat='PRIVAT'))
@@ -71,14 +71,12 @@ with tempfile.TemporaryDirectory(prefix='phoenix-cli-') as directory:
     # Better no letter than a wrong one: the message is one line, names the field, and nothing is left behind.
     for source, reason in {
         letter(recipient=None): 'recipient fehlt',
-        letter(sender_name=None): 'sender_name fehlt',
         letter(sender_address='""'): 'sender_address fehlt',
         letter(subject=None): 'subject fehlt',
         letter(reference='1.10'): 'reference ist kein reiner Text',
         letter(recipient='[a, b]'): 'recipient ist kein reiner Text',
         BODY: 'fehlen die Felder',
-        letter('![Haus](../haus.png)'): 'muss im Ordner des Briefs liegen',
-        letter('![Haus](/etc/haus.png)'): 'muss im Ordner des Briefs liegen',
+        **{letter(f'Hallo,\n\n{part}\n'): 'geht im Brief nicht' for part in REFUSED},
     }.items():
         result, _ = make(source)
         assert result.returncode and not result.stdout and reason in result.stderr, (reason, result.stderr)
@@ -99,14 +97,59 @@ with tempfile.TemporaryDirectory(prefix='phoenix-cli-') as directory:
     assert len(pictures) == 1 and Path(pictures[0]).read_bytes().startswith(b'\x89PNG')
     assert sorted(folder.iterdir()) == before
 
-    # The usual sender fills what a letter leaves out, and only sender fields count there.
-    (settings/'phoenix-letter').mkdir(parents=True)
-    (settings/'phoenix-letter/sender.yaml').write_text(
-        'sender_name: Otto Muster\nsender_address: Weg 1, 54321 Ort\nsubject: FALSCH\n')
-    page = made(letter(sender_name=None, sender_address=None))
-    assert 'Otto Muster' in page and '54321 Ort' in page
+    # Markdown as people and agents write it.
+    page = made(letter("""Ein *kursives*, **fettes**, _so_ __auch__ und ***beides***. Nachbar*innen und Kolleg*innen, mein_name_hier, 5 * 3 * 2.
+Kein Umbruch, am
+20. Dezember geht es weiter.  
+Neue Zeile\\
+und noch eine, \\*kein\\* Kursiv, 1\\. nein.
+
+**Bitte *sehr* genau** und *leise **laut** leise*. [Ein Link (hier)](https://example.org/a_(b)), <a_b@example.org> und [Lücke] (so).
+
+## Titel *eins* ##
+2. Zwei
+   geht weiter
+3. Drei
+   - innen
+
+Danach:
+- Punkt
+- Zwei
+
+  zweiter Absatz
+
+Viele Grüße
+"""))
+    flat = ' '.join(page.split())
+    for expected in ('Ein kursives, fettes, so auch und beides. Nachbar*innen und Kolleg*innen, mein_name_hier, 5 * 3 * 2.',
+                     'Kein Umbruch, am 20. Dezember geht es weiter.', 'und noch eine, *kein* Kursiv, 1. nein.',
+                     'Bitte sehr genau und leise laut leise. Ein Link (hier), a_b@example.org und [Lücke] (so).',
+                     'Titel eins 2. Zwei geht weiter 3. Drei • innen Danach: • Punkt • Zwei zweiter Absatz Viele Grüße'):
+        assert expected in flat, (expected, flat)
+    assert 'Neue Zeile\n' in page
+
+    # The usual sender stands once in the settings. The first letter that needs it gets the file made, and the next one the names of
+    # what is still empty.
+    store = settings/'phoenix-letter/settings.toml'
+    assert not store.exists(), 'Letters with a sender of their own need no settings'
+    own = letter(sender_name=None, sender_address=None)
+    result, _ = make(own)
+    assert 'name, street, town' in result.stderr and str(store) in result.stderr and store.stat().st_mode & 0o077 == 0, result.stderr
+    empty = store.read_text()
+    assert run('--settings').stdout.strip() == str(store) and store.read_text() == empty
+    store.write_text(empty.replace('name    = ""', 'name    = "Otto Muster"').replace('street  = ""', 'street  = "Weg 1"'))
+    result, _ = make(own)
+    assert 'missing: town.' in result.stderr, result.stderr
+    store.write_text(store.read_text().replace('town    = ""', 'town    = "54321 Ort"').replace('contact = ""', 'contact = "Tel. 5"'))
+    filled = store.read_text()
+    page = made(own)
+    assert all(part in page for part in ('Otto Muster', 'Weg 1', '54321 Ort', 'Tel. 5')) and store.read_text() == filled
+    # A letter by somebody else gets nothing of it, also when something is missing there.
     page = made(letter())
-    assert 'Erika Beispiel' in page and 'Otto' not in page
-    result, _ = make(letter(subject=None))
-    assert 'subject fehlt' in result.stderr
-print('PASS: command, usual sender, refused letters, drafts, and no file replaced')
+    assert 'Erika Beispiel' in page and 'Otto' not in page and 'Tel. 5' not in page
+    result, _ = make(letter(sender_address=None))
+    assert 'sender_address fehlt' in result.stderr
+    # An app's own folder for settings, such as a capsule.
+    os.environ['PHOENIX_LETTER_FOLDER'] = str(root/'capsule')
+    assert run('--settings').stdout.strip() == str(root/'capsule/settings.toml') and (root/'capsule/settings.toml').read_text() == empty
+print('PASS: command, Markdown, usual sender, refused letters, drafts, and no file replaced')
