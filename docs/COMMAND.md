@@ -52,4 +52,4 @@ message instead of standing in the letter half-read. Obsidian can do some of the
 ln -s "$PWD/skill" ~/.claude/skills/phoenix-letter
 ```
 
-Phoenix OS installs both by itself.
+Phoenix OS installs both by itself, and runs the command in a sandbox: it sees the given letter and its own folder, nothing else, and has no network.
