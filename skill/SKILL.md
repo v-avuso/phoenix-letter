@@ -36,9 +36,9 @@ Flat keys, exactly these names. Others are ignored without a word, so check in t
 | `recipient` | Required. After a `\|`, one address line per line, at most six, without a blank line. Street and town come last, a floor or room above them. |
 | `subject` | Required. What it is about, without the word "Betreff" and without a full stop. |
 | `date` | Today, such as `19.10.2026`. Never added by itself. |
-| `reference` | The other side's file or customer number, shown as "Aktenzeichen". In quotation marks. |
+| `reference` | The file number of an authority or court, always shown as "Aktenzeichen". In quotation marks. A customer or member number belongs into the subject or the first sentence instead. |
 | `enclosures` | What comes with the letter, after a `\|` one per line. Shown below the name as "Anlage" or "Anlagen". |
-| `sender_name`, `sender_address`, `sender_extra` | Leave them out: the usual sender comes from the settings. Write them only, then all of them, for a letter by somebody else. A comma and a space in the address begin a new line; `sender_extra` is for phone or e-mail. |
+| `sender_name`, `sender_address`, `sender_extra` | Leave them out: the usual sender comes from the settings. Write them only for a letter by somebody else, and then name and address together. A comma and a space in the address begin a new line; `sender_extra` is for phone or e-mail. |
 | `signature` | Only if another name than the sender's belongs below the closing. `" "` leaves it out. |
 | `language` | `de`, or `en` for an English text. The fixed words stay German. |
 
