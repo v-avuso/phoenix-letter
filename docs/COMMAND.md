@@ -42,4 +42,4 @@ Obsidian doesn't read this file.
 ln -s "$PWD/skill" ~/.claude/skills/phoenix-letter
 ```
 
-Phoenix OS installs command and link by itself.
+Phoenix OS installs both by itself.
