@@ -16,10 +16,10 @@ let
   };
 in
 {
-  # A Phoenix OS from before 27 December 2026 holds the template itself and doesn't know this option. It has to
+  # A Phoenix OS from before 27 December 2026 doesn't know these options, or holds the template itself. It has to
   # build with this folder in place, or its owner could only go back by moving the folder away, and Obsidian
   # vaults find their template in here.
-  config = if !(options ? phoenix.typst.packages) then
+  config = if !(options ? phoenix.agentSkills) then
     { warnings = [ "phoenix-letter: this version of Phoenix OS can't use it, so it stays out." ]; }
   else {
     phoenix.typst.packages."${package.name}/${package.version}" = {
@@ -32,6 +32,6 @@ in
 
     # Agents learn the command from the skill beside it. As installed, not live: so it always fits the installed command, and
     # no edit in the folder steers agents before somebody has reviewed it.
-    home-manager.users.${user.name}.home.file.".claude/skills/${package.name}".source = ./skill;
+    phoenix.agentSkills.${package.name} = ./skill;
   };
 }
