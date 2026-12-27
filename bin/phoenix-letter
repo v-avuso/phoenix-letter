@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Turns a Markdown file into a letter as a PDF. Never changes or replaces a file that exists.
+set -euo pipefail
+
+help() {
+  cat <<'TEXT'
+Usage: phoenix-letter LETTER.md             makes LETTER.pdf beside it, or LETTER-2.pdf if that exists already
+       phoenix-letter --preview LETTER.md   only pictures of the pages, in a temporary folder, to look at a draft
+       phoenix-letter --example             prints a letter to start from
+
+LETTER.md is Markdown with the fields of the letter on top. Greeting and closing belong to the text, the name below
+the closing comes by itself. Prints the paths of the files it made.
+
+Who writes most letters? Put sender_name, sender_address and sender_extra into
+  ~/.config/phoenix-letter/sender.yaml
+and leave them out of the letters. A letter that names another sender keeps it.
+TEXT
+}
+fail() { echo "phoenix-letter: $*" >&2; exit 1; }
+
+here=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd -P)
+preview=
+case ${1:-} in
+  -h | --help) help; exit ;;
+  --example) exec cat "$here/cli/example.md" ;;
+  --preview) preview=1; shift ;;
+  -*) help >&2; fail "unknown option $1" ;;
+esac
+(($# == 1)) || { help >&2; fail "exactly one letter is needed"; }
+[[ -f $1 && -r $1 ]] || fail "can't read $1"
+command -v typst >/dev/null || fail "Typst is missing: https://github.com/typst/typst#installation"
+
+letter=$(readlink -f "$1") folder=$(cd "$(dirname "$1")" && pwd -P)
+name=$(basename "$1") name=${name%.md}
+inputs=(--root / --input "letter=$letter" --input "folder=$(dirname "$letter")")
+sender=${XDG_CONFIG_HOME:-$HOME/.config}/phoenix-letter/sender.yaml
+[[ ! -e $sender ]] || inputs+=(--input "sender=$(readlink -f "$sender")")
+
+compile() { # <output> [<option>...]
+  local output=$1 said; shift
+  if said=$(typst compile "${inputs[@]}" "$@" "$here/cli/letter.typ" "$output" 2>&1); then
+    [[ -z $said ]] || printf '%s\n' "$said" >&2
+  # A message of the template names the field. All else is Typst's own.
+  elif [[ $said =~ 'Phoenix letter: '([^$'\n']*) ]]; then
+    fail "${BASH_REMATCH[1]}"
+  else
+    fail "$said"
+  fi
+}
+
+if [[ $preview ]]; then
+  pictures=$(mktemp -d "${TMPDIR:-/tmp}/phoenix-letter.XXXXXX")
+  compile "$pictures/page-{0p}.png" --format png --ppi 120
+  printf '%s\n' "$pictures"/*.png
+  exit
+fi
+
+draft=$(mktemp "$folder/.$name.XXXXXX")
+trap 'rm -f "$draft"' EXIT
+compile "$draft" --format pdf --pdf-standard ua-1
+chmod "$(printf '%o' $((0666 & ~$(umask))))" "$draft"
+# Somebody may have signed the PDF that is there. So a new one gets a name of its own.
+count=1 pdf=$folder/$name.pdf
+while mv -n "$draft" "$pdf" 2>/dev/null || true; [[ -e $draft ]]; do
+  count=$((count + 1)) pdf=$folder/$name-$count.pdf
+  ((count < 1000)) || fail "can't write to $folder"
+done
+printf '%s\n' "$pdf"

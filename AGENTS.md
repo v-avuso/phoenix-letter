@@ -4,8 +4,8 @@
   `phoenix-letter` stable: letters and vaults use them.
 - Read [the design](docs/DESIGN.md) before you change how a letter looks, and update its reasons. How it is built:
   [TECHNICAL.md](docs/TECHNICAL.md).
-- **Own work only:** the template imports no package and copies nothing. Don't look things up in other letter templates and
-  then write them here; take measures from the standard and behaviour from Typst's documentation.
+- **Own work only:** the template imports no package and copies nothing. Only the command imports one, cmarker,
+  which reads Markdown. Don't look things up in other letter templates and then write them here; take measures from the standard and behaviour from Typst's documentation.
 - **No outside code:** never take over a pull request, commit or patch from others, not even
   a good fix. Commercial licences are planned, so every line must be V's own. Use the
   description and write the fix yourself. Only code in a report whose
@@ -17,6 +17,10 @@
 - Measure distances between baselines. The boxes that Poppler reports differ with the size of the text.
 - **The main checkout may be in daily use:** where the owner's computer reads the template from it, each saved edit shows in the
   next letter. So work in a worktree in `.claude/worktrees/`, and merge into `main` once the tests pass.
+- **The skill** in `skill/` is linked into Claude, so an edit in the main checkout shows at once. The command itself is installed with
+  Phoenix OS. So a new option is installed first, then the skill names it. Changed either? Let a fresh agent write a made-up letter
+  with nothing but the skill.
+- A new version of cmarker: change it in `cli/letter.typ` and `phoenix.nix` together.
 - **What others get** is the folder without everything that [.gitattributes](.gitattributes) marks with `export-ignore`: tests,
   documents, rules for agents. The template never needs one of those, and a new file of that kind gets a line there.
 
@@ -43,7 +47,7 @@ nix shell --impure --expr 'with import <nixpkgs> { }; [ typst poppler-utils node
 
 ## The rest
 
-- `phoenix.nix` is all that knows about Phoenix OS. A new file or folder needs no change there.
+- `phoenix.nix` is all that knows about Phoenix OS.
 - `LICENSE.md` is the official text of PolyForm Noncommercial 1.0.0. Never edit it.
 - Examples are friendly and invented, here and in commit messages. No real letters,
   addresses or legal cases.

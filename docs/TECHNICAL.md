@@ -1,6 +1,7 @@
 # How Phoenix Letter is built
 
-A Typst package without dependencies. It knows nothing about Obsidian, which has an adapter of its own.
+A Typst package without dependencies. It knows nothing about Obsidian, which has an adapter of its own, nor about the
+command, which brings the only package in use: one that reads Markdown.
 
 `lib.typ` reads like a table of contents. The files in `src/` each have one job:
 
@@ -10,16 +11,24 @@ A Typst package without dependencies. It knows nothing about Obsidian, which has
 | `style.typ` | Every choice of taste: font, sizes, colours, distances |
 | `page.typ` | The sheet, the page number, and placing something at a point of the sheet |
 | `first-page.typ` | Sender, return address, recipient, reference and date, marks |
-| `body.typ`, `closing.typ` | Subject and text, closing and name |
+| `body.typ`, `closing.typ` | Subject and text, closing and name, enclosures |
 | `input.typ` | What a letter needs, and what doesn't fit |
 | `content.typ`, `date.typ` | Reading text, address lines and dates |
+| `note.typ` | Takes a Markdown file apart: fields and text |
 
 Every line is a box as high as its step, whatever the size of its font. So all distances are plain differences between baselines,
 and no size needs a correction of its own.
 
-## The adapter for Omd2Typst
+## Letters from Markdown
 
-The plugin turns a Markdown note into Typst and calls `template(fm, doc)`. The adapter
+Two ways lead to `letter-from-note` in `lib.typ`, so they can't drift apart:
+
+- **Obsidian:** the plugin Omd2Typst turns a note into Typst and calls `template(fm, doc)` of the adapter.
+- **The command:** `bin/phoenix-letter` starts Typst with `cli/letter.typ`, which reads the file with Typst's own YAML and the
+  package [cmarker](https://typst.app/universe/package/cmarker). It won over pandoc, which reads as much but is 300 MB large
+  instead of 0.1. Its quotation marks are English only, so Typst sets them.
+
+`letter-from-note`
 
 - passes on only the fields it knows. Everything else in a note stays out of the PDF, though the plugin can write it into its
   `.typ` file.

@@ -1,0 +1,65 @@
+---
+name: phoenix-letter
+description: Write a formal German letter and make a print-ready PDF for the window envelope (DIN 5008) with the command phoenix-letter, from Markdown with a few fields on top. Use when a letter to an authority, company, landlord, insurance or person should be drafted, answered, corrected or turned into a PDF, such as an objection, a cancellation, a request or a cover letter for documents.
+---
+
+# Write a letter with Phoenix Letter
+
+One Markdown file in, one PDF out. The layout is done: never build a letter with HTML, LaTeX or Word instead, and don't
+rebuild address, date or page numbers in the text.
+
+## Steps
+
+1. **Get the facts.** Recipient with full address, reference of the other side (Aktenzeichen, Kundennummer), what the letter
+   should achieve, deadlines. Read them from the letter that is being answered, if there is one. Ask once for all that is missing.
+   Never invent a fact, an address, a reference or a paragraph of a law.
+2. **Choose the folder.** Where the user keeps such documents, or asks for it. Letters are private: never into a Git
+   repository, and none of their content into a commit, a memory or the web.
+3. **Write `NAME.md`.** `phoenix-letter --example` prints one to start from. The name becomes the name of the PDF.
+4. **Look at the draft:** `phoenix-letter --preview NAME.md` prints the paths of pictures, one for each page. Open each one and check it
+   against the list below. Correct the Markdown and repeat.
+5. **Show the user the text** and name what they have to check: facts, tone, deadlines. For a legal effect, such as an objection, say what
+   you verified and what not.
+6. **Make the PDF** once the text is settled: `phoenix-letter NAME.md` prints its path. It never replaces a PDF: the next one is called
+   `NAME-2.pdf`. So say which one counts, and leave deleting the older one to the user.
+
+You don't send anything. The user prints, signs and posts it.
+
+## The fields
+
+Flat keys, exactly these names. Others are ignored without a word, so check in the picture that everything has arrived.
+
+| Field | |
+| --- | --- |
+| `recipient` | Required. After a `\|`, one address line per line, at most six, without a blank line. |
+| `subject` | Required. What it is about, without the word "Betreff" and without a full stop. |
+| `date` | Today, such as `19.10.2026`. Never added by itself. |
+| `reference` | The other side's file or customer number, shown as "Aktenzeichen". In quotation marks. |
+| `enclosures` | What comes with the letter, after a `\|` one per line. Shown below the name as "Anlage" or "Anlagen". |
+| `sender_name`, `sender_address`, `sender_extra` | Leave them out: the usual sender comes from `~/.config/phoenix-letter/sender.yaml`. Write them only for a letter by somebody else. A comma and a space in the address begin a new line; `sender_extra` is for phone or e-mail. |
+| `signature` | Only if another name than the sender's belongs below the closing. `" "` leaves it out. |
+| `language` | `de`, or `en` for an English text. The fixed words stay German. |
+
+A value with `: ` or ` #` in it, or one that is a number with a point, needs quotation marks.
+
+**The command says `sender_name fehlt`?** The usual sender isn't saved yet. Ask the user for name and address and whether to save them
+for all letters, then create that file with the same three fields. Never take them from somewhere else in silence.
+
+## The text
+
+- Greeting and closing are normal paragraphs: "Sehr geehrte Damen und Herren," and, in a paragraph of its own at the end, "Mit
+  freundlichen Grüßen". After the greeting it goes on with a small letter. **No name below:** it comes by itself, with room to sign.
+- Short beats long, one page if possible. What you want stands in the first paragraph, reasons after it, what should happen until when at the end.
+- Headings (`##`) only in a letter of several pages. Bold only for what must not be missed, such as a deadline.
+- Lists, tables, links and pictures (in the folder of the letter, with a description) work. Printed links show no address, so write
+  an important one out.
+- Quotation marks typed as `"` become the German ones.
+
+## Check in the picture
+
+- Recipient, date, reference, subject and all enclosures are there, spelled as in the source.
+- The name stands exactly once below the closing.
+- No placeholder is left, such as `[...]`, and no sign of Markdown.
+- The last page holds more than the closing. Otherwise shorten the text.
+
+More: `phoenix-letter --help`.

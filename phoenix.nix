@@ -2,6 +2,21 @@
 { lib, options, pkgs, user, ... }:
 let
   inherit (lib.importTOML ./typst.toml) package;
+  live = "${user.repoDirectory}/external-modules/${package.name}";
+
+  # Installed as a whole, unlike the template that Obsidian reads: a half-finished edit never reaches a letter of
+  # the command. Exactly the version that cli/letter.typ names, so that nothing is downloaded.
+  markdown = pkgs.linkFarm "phoenix-letter-packages" {
+    "preview/cmarker" = "${pkgs.typstPackages.cmarker_0_1_10}/lib/typst-packages/cmarker";
+  };
+  command = pkgs.writeShellApplication {
+    name = "phoenix-letter";
+    runtimeInputs = [ pkgs.coreutils pkgs.typst ];
+    text = ''
+      export TYPST_PACKAGE_PATH=${markdown} TYPST_FONT_PATHS=${pkgs.liberation_ttf}/share/fonts
+      exec ${pkgs.bash}/bin/bash ${./.}/bin/phoenix-letter "$@"
+    '';
+  };
 in
 {
   # A Phoenix OS from before 27 December 2026 holds the template itself and doesn't know this option. It has to
@@ -13,8 +28,14 @@ in
     phoenix.typst.packages."${package.name}/${package.version}" = {
       source = ./.;
       # An edit shows in the next letter, without installing anything.
-      live = "${user.repoDirectory}/external-modules/${package.name}";
+      inherit live;
     };
     fonts.packages = [ pkgs.liberation_ttf ];
+    environment.systemPackages = [ command ];
+
+    # Agents learn the command from the skill beside it. A link straight to the folder, so an edit shows at once.
+    home-manager.users.${user.name} = { config, ... }: {
+      home.file.".claude/skills/${package.name}".source = config.lib.file.mkOutOfStoreSymlink "${live}/skill";
+    };
   };
 }

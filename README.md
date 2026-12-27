@@ -15,14 +15,15 @@ window envelope.**
 
 - ✉️ **The address fits the window.** Sender, recipient, fold marks and page numbers sit where
   the German letter layout (DIN 5008, form B) wants them. You don't move any boxes.
-- 📝 **You only write.** Type in [Typst](https://typst.app), or in Markdown with
-  [Obsidian](docs/OBSIDIAN.md). Date format, closing name and spacing take care of themselves.
+- 📝 **You only write.** Type in Markdown, in [Obsidian](docs/OBSIDIAN.md) or in [Typst](https://typst.app).
+  Date format, closing name and spacing take care of themselves.
 - 📖 **Easy to read.** Even margins, German hyphenation, and no heading left alone at the end
   of a page.
 - ♿ **Made for screen readers too.** Title, headings and links are marked in the PDF. The test
   letters pass the PDF/UA-1 checks of Typst and veraPDF.
 - 🛟 **No half-finished letters.** If the sender or recipient is missing, or an address is too long for
   the window, you get a clear message instead of a wrong PDF.
+- 🤖 **Your AI agent can write it, too.** One command and a [skill](skill/SKILL.md) that explains it.
 - 🔒 **Your letters stay with you.** The PDF is created on your own computer.
 
 ---
@@ -53,7 +54,19 @@ window envelope.**
 
 4. Run `typst compile letter.typ`. Nothing else is downloaded.
 
-You prefer Markdown? [Letters from Obsidian](docs/OBSIDIAN.md) shows how.
+### In Markdown, with one command
+
+On Linux, with step 1 done:
+
+```sh
+bin/phoenix-letter --example > letter.md   # a letter to start from
+bin/phoenix-letter letter.md               # makes letter.pdf
+```
+
+It never replaces a file: a second PDF is called `letter-2.pdf`. The first time, Typst downloads one small
+[package](THIRD-PARTY.md) that reads Markdown. [All about the command](docs/COMMAND.md), also how agents learn it.
+
+You write in Obsidian? [Letters from Obsidian](docs/OBSIDIAN.md) shows how. The same file works in both.
 
 ---
 
@@ -83,6 +96,7 @@ Something looks wrong? Bug reports are very welcome,
 ## 📚 More
 
 - [All options of the template](docs/OPTIONS.md)
+- [The command `phoenix-letter`](docs/COMMAND.md)
 - [Letters from Obsidian](docs/OBSIDIAN.md)
 - [How it is built and tested](docs/TECHNICAL.md), and [why it looks the way it does](docs/DESIGN.md)
 - [Ideas for later](VISION.md)

@@ -55,6 +55,9 @@ with tempfile.TemporaryDirectory(prefix='phoenix-letter-checks-') as directory:
     run(sys.executable, tests/'content.py')
     run(sys.executable, tests/'pagination.py')
     assert not (root/'cache').exists(), 'The template must not need any other package'
+    # The command reads Markdown with one package, which Typst downloads once.
+    del os.environ['TYPST_PACKAGE_CACHE_PATH']
+    run(sys.executable, tests/'cli.py', package/'bin/phoenix-letter')
 
     if plugin:
         adapters = root/'adapters'
