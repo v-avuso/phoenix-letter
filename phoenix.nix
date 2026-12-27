@@ -33,9 +33,8 @@ in
     fonts.packages = [ pkgs.liberation_ttf ];
     environment.systemPackages = [ command ];
 
-    # Agents learn the command from the skill beside it. A link straight to the folder, so an edit shows at once.
-    home-manager.users.${user.name} = { config, ... }: {
-      home.file.".claude/skills/${package.name}".source = config.lib.file.mkOutOfStoreSymlink "${live}/skill";
-    };
+    # Agents learn the command from the skill beside it. As installed, not live: so it always fits the installed command, and
+    # no edit in the folder steers agents before somebody has reviewed it.
+    home-manager.users.${user.name}.home.file.".claude/skills/${package.name}".source = ./skill;
   };
 }

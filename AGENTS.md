@@ -17,8 +17,8 @@
 - Measure distances between baselines. The boxes that Poppler reports differ with the size of the text.
 - **The main checkout may be in daily use:** where the owner's computer reads the template from it, each saved edit shows in the
   next letter. So work in a worktree in `.claude/worktrees/`, and merge into `main` once the tests pass.
-- **The skill** in `skill/` is linked into Claude, so an edit in the main checkout shows at once. The command itself is installed with
-  Phoenix OS. So a new option is installed first, then the skill names it. Changed either? Let a fresh agent write a made-up letter
+- **The skill** in `skill/` and the command are installed together with Phoenix OS, so an edit of either shows after the next
+  installation. The template that Obsidian reads is live. Changed skill or command? Let a fresh agent write a made-up letter
   with nothing but the skill.
 - A new version of cmarker: change it in `cli/letter.typ` and `phoenix.nix` together.
 - **What others get** is the folder without everything that [.gitattributes](.gitattributes) marks with `export-ignore`: tests,
