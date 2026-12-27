@@ -27,6 +27,7 @@
 #let paragraph-step = 7.5mm
 #let part-step = 10mm
 #let signature-step = 20mm
+#let enclosures-step = 10mm
 #let administrative-step = recipient-area.height / recipient-lines
 #let return-step = return-area.height - return-rule-gap
 #let page-number-step = page-number-area.height

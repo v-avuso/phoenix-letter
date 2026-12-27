@@ -28,6 +28,7 @@ Every distance is a multiple of half a line, so the page looks calm without anyb
 | Between paragraphs, and from a heading to its text | 7.5mm |
 | Before a new part: after the subject, before a heading, before the closing | 10mm |
 | Between closing and name | 20mm, room to sign |
+| Between name and enclosures | 10mm |
 
 A heading is closer to its own text than to the text before it, so the eye sees what belongs together. The address, sender
 and information blocks have a tighter step of 4.55mm: six lines fill the recipient's zone.
@@ -48,6 +49,7 @@ and information blocks have a tighter step of 4.55mm: six lines fill the recipie
 - Sender and recipient have to be there. A letter without them would look finished and be wrong.
 - The name under the closing comes from the sender. Typed again, it is left out, so it never appears twice.
 - No date is invented.
+- Enclosures stand below the name. In the text they would land above it. "Anlage" or "Anlagen" follows from their number.
 - At least two lines of a split paragraph stay together. Three would be nicer, but
   [Typst can't do that yet](https://github.com/typst/typst/issues/5931), and a workaround would break with the next text.
 

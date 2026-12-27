@@ -24,6 +24,9 @@ recipient: |
   Stadtverwaltung Ort
   Straße Hausnummer
   PLZ Ort
+enclosures: |
+  Optionale Anlage
+  Weitere Anlage
 ---
 ```
 
@@ -35,8 +38,8 @@ insertion sources; neither supplies export-time fallback metadata. The plugin’
 not supply sender fields; repeating `language: de` is harmless.
 
 ISO dates, German numeric dates and written German month names are rendered as
-`DD.MM.YYYY`; custom date text is preserved. `sender_extra`, `reference` and
-`date` may be omitted; no date is invented.
+`DD.MM.YYYY`; custom date text is preserved. `sender_extra`, `reference`,
+`enclosures` and `date` may be omitted; no date is invented.
 Nonblank `sender_name`, `sender_address` and a nonempty `recipient` are required.
 Missing required identity/address fields stop compilation with a descriptive error;
 there are no public personal defaults. `recipient`

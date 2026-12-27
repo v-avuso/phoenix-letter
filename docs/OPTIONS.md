@@ -19,6 +19,7 @@
 | `reference` | Optional, shown as "Aktenzeichen". |
 | `language` | `"de"` unless you say otherwise. Sets hyphenation. The fixed words stay German. |
 | `signature` | Another name below the closing. A single space (`" "`) leaves the name out. |
+| `enclosures` | Optional, one per line. Stands below the name as "Anlage" or "Anlagen". |
 | `link-underline` | `"dotted"` or `"solid"`. |
 
 Greeting and closing are normal paragraphs that you write yourself. The template knows usual closings such as "Mit

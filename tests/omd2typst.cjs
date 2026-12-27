@@ -51,7 +51,7 @@ vm.runInNewContext(fs.readFileSync(plugin,'utf8')+'\nmodule.exports.test={render
  // Source edits are read again by Typst on the next export, without plugin cache.
  const target=fs.realpathSync(path.join(root,template)), original=fs.readFileSync(target,'utf8');
  assert(target.startsWith(path.resolve(root, '..') + path.sep) && !target.startsWith(path.resolve(__dirname, '..') + path.sep), 'Reload test requires a disposable adapter copy');
- fs.writeFileSync(target,original.replace('      doc\n','      [ADAPTER-RELOAD-PROBE #doc]\n'));
+ fs.writeFileSync(target,original.replace('(fm, doc)\n','(fm, [ADAPTER-RELOAD-PROBE #doc])\n'));
  await api.exportNote(new TFile(note),'pdf',entry,{outputMode:'same-folder',defaultLanguage:'de'},app,{});
  assert(extract().includes('ADAPTER-RELOAD-PROBE'));
  fs.writeFileSync(target,original);

@@ -8,7 +8,7 @@
   if value.has("children") { return value.children.map(plain-text).join(default: "") }
   if value.has("body") { return plain-text(value.body) }
   if value.has("child") { return plain-text(value.child) }
-  if value.func() == smartquote { return if value.double { "\"" } else { "'" } }
+  if value.func() == smartquote { return if value.at("double", default: true) { "\"" } else { "'" } }
   if value in ([ ], linebreak(), parbreak()) { return " " }
   "\u{FFFC}" // stands for an object without text, such as a picture
 }

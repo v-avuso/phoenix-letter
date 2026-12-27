@@ -1,5 +1,5 @@
-#import "content.typ": is-blank, plain-text
-#import "style.typ": gap, part-step, signature-step
+#import "content.typ": is-blank, plain-text, sequence
+#import "style.typ": enclosures-step, gap, part-step, signature-step
 
 #let usual-closings = (
   "Mit freundlichen Grüßen",
@@ -26,4 +26,15 @@
   body
   let name = if signature in (none, "") { sender-name } else { signature }
   if not is-blank(name) { block(above: gap(signature-step), name) }
+}
+
+/// What comes with the letter, below the name.
+#let enclosed(list) = {
+  if list == none { return }
+  let one = list.func() != sequence or linebreak() not in list.children
+  block(above: gap(enclosures-step), breakable: false, {
+    strong(if one [Anlage] else [Anlagen])
+    linebreak()
+    list
+  })
 }
