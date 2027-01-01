@@ -12,6 +12,8 @@
 - **New dependency, font or copied snippet:** first ask whether it is needed. Its licence has to fit the MIT licence; list it in
   [THIRD-PARTY.md](THIRD-PARTY.md). No copyleft (GPL, AGPL) and no "noncommercial" parts. Omd2Typst is AGPL: use it, never
   copy from it.
+- User data safety comes first: never modify, overwrite or delete original files. Every change must keep the data safety tests passing
+  (`tests/cli.py`).
 - Better no letter than a wrong one: missing or too long data stops with a message in German that names the field.
 - Measure distances between baselines. The boxes that Poppler reports differ with the size of the text.
 - **The main checkout may be in daily use:** where the owner's computer reads the template from it, each saved edit shows in the

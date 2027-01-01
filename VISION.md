@@ -23,8 +23,7 @@ Markdown and save a professional letter with fully local processing.
   fonts and license notices. Avoid requiring an installed Typst CLI or Omd2Typst.
   Explore Windows/Linux/macOS builds and self-contained distribution.
 
-**Where the window stands:** built, tested and parked on the branch `window`, see `docs/WINDOW.md` there. It is not installed before the
-publication, as the owner writes letters through agents.
+**Where the window stands:** a first version is built and tested, but not published. The command comes first.
 
 ## Two downloads
 
