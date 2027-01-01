@@ -1,6 +1,6 @@
 > [!WARNING]
-> 🚧 **In active development.** Tested automatically with invented letters, but not perfect. The layout follows DIN 5008 and isn't
-> certified, so please check every letter before you send it.
+> 🚧 **In active development.** I've used it occasionally since October 2026. Tested automatically with invented letters, but not
+> perfect. The layout follows DIN 5008 and isn't certified, so please check every letter before you send it.
 > It's free and comes without warranty ([MIT licence](LICENSE)).
 
 # Phoenix Letter
@@ -8,7 +8,7 @@
 **Write your letter as plain text. Get a clean German business letter as a PDF, ready for the
 window envelope.**
 
-![Status: in daily use](https://img.shields.io/badge/status-in_daily_use-2f855a)
+![Status: in occasional use](https://img.shields.io/badge/status-in_occasional_use-2f855a)
 ![Tested with Typst 0.14.2 and 0.15.1](https://img.shields.io/badge/tested_with-Typst_0.14_and_0.15-4a7fa5)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-6b7280)](LICENSE)
 
