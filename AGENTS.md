@@ -8,8 +8,7 @@
   Don't look things up in other letter templates and then write them here; take measures from the standard and behaviour from Typst's documentation.
 - **No outside code:** never take over a pull request, commit or patch from others, not even
   a good fix. Commercial licences are planned, so every line must be V's own. Use the
-  description and write the fix yourself. Only code in a report whose
-  [form](.github/ISSUE_TEMPLATE/report.yml) has the terms ticked may be used, no later comments.
+  description and write the fix yourself, also if a report has code in it.
 - **New dependency, font or copied snippet:** first ask whether it is needed. Its licence has to allow selling; list it in
   [THIRD-PARTY.md](THIRD-PARTY.md). No copyleft (GPL, AGPL) and no "noncommercial" parts. Omd2Typst is AGPL: use it, never
   copy from it.
