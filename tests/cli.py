@@ -1,9 +1,12 @@
 """The command phoenix-letter with made-up letters: what lands in the PDF, what it refuses, and that no file is ever replaced."""
 import os
 from pathlib import Path
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 COMMAND = Path(sys.argv[1]).resolve()
 HEAD = {
@@ -90,6 +93,35 @@ with tempfile.TemporaryDirectory(prefix='phoenix-cli-') as directory:
     (folder/'Brief.pdf').write_text('signed')
     assert [run(note).stdout.strip() for _ in range(2)] == [str(folder/'Brief-2.pdf'), str(folder/'Brief-3.pdf')]
     assert (folder/'Brief.pdf').read_text() == 'signed'
+
+    # A folder with the name of the PDF doesn't swallow it, nor does a link to one.
+    folders = root/'folders'
+    (folders/'Brief.pdf').mkdir(parents=True)
+    (folders/'elsewhere').mkdir()
+    (folders/'Brief-2.pdf').symlink_to('elsewhere')
+    (folders/'Brief.md').write_text(letter())
+    assert run(folders/'Brief.md').stdout.strip() == str(folders/'Brief-3.pdf') and (folders/'Brief-3.pdf').is_file()
+    assert not any((folders/'Brief.pdf').iterdir()) and not any((folders/'elsewhere').iterdir())
+
+    # Stopped while Typst still writes: no hidden copy of the letter stays.
+    slow = root/'slow'
+    slow.mkdir()
+    (slow/'typst').write_text(f'#!/bin/sh\ntouch "{root}/started"\nsleep 0.5\n"{shutil.which("typst")}" "$@"\ntouch "{root}/ended"\n')
+    (slow/'typst').chmod(0o755)
+    for stop in (signal.SIGTERM, signal.SIGHUP):
+        for mark in ('started', 'ended'):
+            (root/mark).unlink(missing_ok=True)
+        before = sorted(folders.iterdir())
+        with subprocess.Popen([str(COMMAND), str(folders/'Brief.md')], stdout=subprocess.DEVNULL,
+                              env={**os.environ, 'PATH': f'{slow}:{os.environ["PATH"]}'}) as running:
+            for mark in ('started', 'ended'):
+                end = time.monotonic() + 20
+                while not (root/mark).exists():
+                    assert time.monotonic() < end, f'Typst never {mark}'
+                    time.sleep(0.01)
+                if mark == 'started':
+                    running.send_signal(stop)
+        assert running.returncode and sorted(folders.iterdir()) == before, (stop, sorted(folders.iterdir()))
 
     # A draft is only pictures, away from the letters.
     before = sorted(folder.iterdir())

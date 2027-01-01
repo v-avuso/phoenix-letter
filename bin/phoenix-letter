@@ -68,11 +68,14 @@ fi
 
 draft=$(mktemp "$folder/.$name.XXXXXX")
 trap 'rm -f "$draft"' EXIT
+# Otherwise Bash ends at once, and Typst writes the draft after it is deleted.
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 compile "$draft" --format pdf --pdf-standard ua-1
 chmod "$(printf '%o' $((0666 & ~$(umask))))" "$draft"
 # Somebody may have signed the PDF that is there. So a new one gets a name of its own.
 count=1 pdf=$folder/$name.pdf
-while mv -n "$draft" "$pdf" 2>/dev/null || true; [[ -e $draft ]]; do
+while mv -nT "$draft" "$pdf" 2>/dev/null || true; [[ -e $draft ]]; do
   count=$((count + 1)) pdf=$folder/$name-$count.pdf
   ((count < 1000)) || fail "can't write to $folder"
 done
