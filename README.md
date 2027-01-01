@@ -1,6 +1,7 @@
-> [!IMPORTANT]
-> 🚧 **In active development.** I build this tool with care, but it can have bugs. Back up your files before you use it.
-> It's free for noncommercial use and comes without warranty.
+> [!WARNING]
+> 🚧 **In active development.** Tested automatically with invented letters, but not perfect. The layout follows DIN 5008 and isn't
+> certified, so please check every letter before you send it.
+> It's free and comes without warranty ([MIT licence](LICENSE)).
 
 # Phoenix Letter
 
@@ -9,7 +10,7 @@ window envelope.**
 
 ![Status: in daily use](https://img.shields.io/badge/status-in_daily_use-2f855a)
 ![Tested with Typst 0.14.2 and 0.15.1](https://img.shields.io/badge/tested_with-Typst_0.14_and_0.15-4a7fa5)
-[![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm_Noncommercial-6b7280)](LICENSE.md)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-6b7280)](LICENSE)
 
 <a href="docs/example.typ"><img src="docs/example.svg" width="560" alt="Example letter with sender, address window, date, subject and body text"></a>
 
@@ -85,12 +86,8 @@ You write in Obsidian? [Letters from Obsidian](docs/OBSIDIAN.md) shows how. The 
 
 ## 💬 Licence and help
 
-**Free for noncommercial use.** Commercial licences are coming soon. Need it earlier?
-[Contact me](https://github.com/v-avuso) for free temporary permission.
-
-Private people, schools, charities and public authorities can use it for free under the
-[PolyForm Noncommercial License 1.0.0](LICENSE.md). The parts by others keep
-[their own licences](THIRD-PARTY.md).
+**Free for everybody,** to use, change and share, under the [MIT licence](LICENSE). The programs and the font
+by others that you install for it keep [their own licences](THIRD-PARTY.md).
 
 Something looks wrong, or you wish for a feature? Bug reports and ideas are very welcome,
 [no code needed](CONTRIBUTING.md). I take no code from others for now.
@@ -104,5 +101,3 @@ Something looks wrong, or you wish for a feature? Bug reports and ideas are very
 - [Letters from Obsidian](docs/OBSIDIAN.md)
 - [How it is built and tested](docs/TECHNICAL.md), and [why it looks the way it does](docs/DESIGN.md)
 - [Ideas for later](VISION.md)
-
-Required Notice: Copyright 2026 V (https://github.com/v-avuso)

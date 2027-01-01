@@ -7,9 +7,9 @@
 - **Own work only:** the template imports no package and copies nothing.
   Don't look things up in other letter templates and then write them here; take measures from the standard and behaviour from Typst's documentation.
 - **No outside code:** never take over a pull request, commit or patch from others, not even
-  a good fix. Commercial licences are planned, so every line must be V's own. Use the
+  a good fix: a hidden security hole in outside code is hard to spot. Use the
   description and write the fix yourself, also if a report has code in it.
-- **New dependency, font or copied snippet:** first ask whether it is needed. Its licence has to allow selling; list it in
+- **New dependency, font or copied snippet:** first ask whether it is needed. Its licence has to fit the MIT licence; list it in
   [THIRD-PARTY.md](THIRD-PARTY.md). No copyleft (GPL, AGPL) and no "noncommercial" parts. Omd2Typst is AGPL: use it, never
   copy from it.
 - Better no letter than a wrong one: missing or too long data stops with a message in German that names the field.
@@ -47,7 +47,7 @@ nix shell --impure --expr 'with import <nixpkgs> { }; [ typst poppler-utils node
 ## The rest
 
 - `phoenix.nix` is all that knows about Phoenix OS.
-- `LICENSE.md` is the official text of PolyForm Noncommercial 1.0.0. Never edit it.
+- `LICENSE` is the official text of the MIT licence. Never edit it.
 - Examples are friendly and invented, here and in commit messages. No real letters,
   addresses or legal cases.
 - After a visible change, render the README picture again:
