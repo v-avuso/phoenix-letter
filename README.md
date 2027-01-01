@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> 🚧 **In active development.** I build this tool with care, but it can have bugs. Back up your files before you use it.
+> It's free for noncommercial use and comes without warranty.
+
 # Phoenix Letter
 
 **Write your letter as plain text. Get a clean German business letter as a PDF, ready for the
@@ -88,8 +92,8 @@ Private people, schools, charities and public authorities can use it for free un
 [PolyForm Noncommercial License 1.0.0](LICENSE.md). The parts by others keep
 [their own licences](THIRD-PARTY.md).
 
-Something looks wrong? Bug reports are very welcome,
-[no code needed](CONTRIBUTING.md).
+Something looks wrong, or you wish for a feature? Bug reports and ideas are very welcome,
+[no code needed](CONTRIBUTING.md). I take no code from others for now.
 
 ---
 
